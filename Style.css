@@ -1,0 +1,844 @@
+@font-face {
+  font-family: Moon; 
+  src: url(moon_get/moon_get-Heavy.ttf); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #005075;
+    min-height: 95vh;
+    background-image: url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #333;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin: auto;
+    align-items: center;
+    display: flex;
+    padding-left: 0;
+    justify-content: space-between;
+    height: 90vh;
+    margin: 20px;
+}
+
+.time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* padding-left: 10%; */
+    margin: 0;
+}
+
+.timer-display {
+    font-size: 112px;
+    padding-bottom: 15px;
+    font-family: Moon;
+    color: #fff;
+    text-align: center;
+    min-width: 100vh;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.time .start-btn {
+    font-size: 27px;
+    width: 153px;
+    height: 54px;
+    cursor: pointer;
+    border: none;
+    background-color: #72C0FF;
+    color: white;
+    border-radius: 28px;
+    transition: background-color 0.3s ease;
+}
+
+.time .start-btn:hover {
+    background-color: #0051AD;
+    transform: translate(0, -10%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+
+.time .pause-btn {
+    width: 58px;
+    height: 54px;
+    padding: 16px;
+    border: none;
+    background-color:#72C0FF ;
+    border-radius: 28px;
+    cursor: pointer;
+}
+
+.time .pause-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.time .pause-btn:hover {
+    background-color: #0051AD;
+    transform: translate(0, -10%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.time .reset-btn {
+    width: 58px;
+    height: 54px;
+    padding: 16px;
+    border: none;
+    background-color:#72C0FF ;
+    border-radius: 28px;
+    cursor: pointer;
+}
+
+.time .reset-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.time .reset-btn:hover {
+    background-color: #0051AD;
+    transform: translate(0, -10%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.Set-Music {
+    align-items: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: left;
+}
+
+.Set-Music button {
+    width: 75px;
+    height: 76px;
+    padding: 6%;
+    border: none;
+    background-color:#0051AD ;
+    border-radius: 60px;
+    cursor: pointer;
+}
+
+.Set-Music button img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.Set-Music button:hover {
+    background-color: #57a6ff;
+    transform: translate(10%, 0);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.task button {
+    /* opacity: 0; */
+    width: 75px;
+    height: 76px;
+    padding: 6%;
+    border: none;
+    background-color:#0051AD ;
+    border-radius: 60px;
+    cursor: pointer;
+}
+.task button img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.task button:hover {
+    background-color: #57a6ff;
+    transform: translate(-10%, 0);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.card {
+    position: relative;
+    display: none;
+    background-color: rgba(0, 43, 107, 0.95); 
+    border-radius: 10px;
+    height: 85%;
+    width: 25%;
+    max-width: 30%, 90%;
+    margin-right: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    z-index: 2000;
+}
+
+.card-back-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: rgba(114,192,255,0.12);
+    color: #72C0FF;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.card-back-btn:hover {
+    background-color: rgba(114,192,255,0.25);
+    transform: scale(1.1);
+}
+
+.card-back-btn:active {
+    transform: scale(0.95);
+}
+
+.card h2 {
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px 10px 2px 10px;
+    margin: 0;
+}
+
+.card .task-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 10px 10px 10px;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.card .task-input input {
+    padding: 12px;
+    width: 70%;
+    border-radius: 5px;
+    border: none;
+}
+
+.card .task-input button {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #81bcff;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    outline: none;
+}
+
+.card .task-input button:hover {
+    background-color: #72C0FF;
+    cursor: pointer;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    background-color: #72C0FF;
+}
+
+.card .task-input button:active {
+    transform: translateY(-2px) scale(0.995);
+}
+
+
+.card .task-list {
+    max-height: calc(100% - 160px);
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 10px;
+    transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.09);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.task-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.task-item.drag-over {
+    outline: 2px dashed #72C0FF;
+    background: rgba(114,192,255,0.06);
+}
+
+.task-item .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.task-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #72C0FF;
+    flex: 0 0 auto;
+}
+
+.task-item span {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #4CAF50;
+    opacity: 0.9;
+}
+
+.pending-section,
+.completed-section {
+    margin-bottom: 15px;
+}
+
+.section-title {
+    color: #72C0FF;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.no-tasks {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    padding: 10px;
+    text-align: center;
+    font-style: italic;
+}
+
+.task-item.completed {
+    background: rgba(76, 175, 80, 0.15);
+    border-left: 3px solid #4CAF50;
+}
+
+.task-item.completed:hover {
+    background: rgba(76, 175, 80, 0.25);
+}
+
+.task-item button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #ff6b6b;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.task-item button:hover {
+    background: rgba(255,255,255,0.04);
+    transform: translateY(-2px);
+}
+
+
+
+.settings {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.settings.visible {
+    display: flex;
+}
+
+.settings-content {
+    background-color: rgba(0, 43, 107, 0.95);
+    border-radius: 12px;
+    min-height: 200px;
+    width: 360px;
+    max-width: calc(100% - 40px);
+    color: #FFFFFF;
+    border: 2px solid #72C0FF;
+    padding: 18px;
+    position: relative;
+}
+
+.settings h2 {
+    text-align: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    color: #72C0FF;
+    font-size: 20px;
+    margin: 0 0 10px 0;
+}
+
+.settings .SetDuration {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 6px;
+}
+
+.settings .SetDuration .form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings .SetDuration label {
+    color: #e6f3ff;
+    font-size: 14px;
+}
+
+.settings .SetDuration input {
+    width: 96px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+.settings .modal-back-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: rgba(114,192,255,0.12);
+    color: #72C0FF;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.settings .modal-back-btn:hover { background-color: rgba(114,192,255,0.22); }
+
+.timer-label {
+    color: #e6f3ff;
+    margin-top: 6px;
+    font-size: 20px;
+    opacity: 0.95;
+}
+
+/* small floating session notice */
+.session-notice {
+    position: fixed;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%) translateY(-8px);
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    z-index: 9999;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    opacity: 0;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.session-notice.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Reset Modal Styles */
+.reset-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.reset-modal-content {
+    background-color: rgba(0, 43, 107, 0.95);
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 2px solid #72C0FF;
+    position: relative;
+}
+
+.reset-modal-content .modal-back-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: rgba(114,192,255,0.12);
+    color: #72C0FF;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.reset-modal-content .modal-back-btn:hover {
+    background-color: rgba(114,192,255,0.25);
+    transform: scale(1.1);
+}
+
+.reset-modal-content .modal-back-btn:active {
+    transform: scale(0.95);
+}
+
+.reset-modal-content h2 {
+    color: #72C0FF;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.reset-modal-content p {
+    color: #e6f3ff;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.reset-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.reset-option-btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.reset-option-btn.work-btn {
+    background-color: #72C0FF;
+    color: white;
+}
+
+.reset-option-btn.work-btn:hover {
+    background-color: #81bcff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(114, 192, 255, 0.4);
+}
+
+.reset-option-btn.break-btn {
+    background-color: #57a6ff;
+    color: white;
+}
+
+.reset-option-btn.break-btn:hover {
+    background-color: #6bb3ff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(87, 166, 255, 0.4);
+}
+
+.reset-option-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Music Modal Styles */
+.music-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.music-modal-content {
+    background-color: rgba(0, 43, 107, 0.95);
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 2px solid #72C0FF;
+    position: relative;
+}
+
+.music-modal-content .modal-back-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: rgba(114,192,255,0.12);
+    color: #72C0FF;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-modal-content .modal-back-btn:hover {
+    background-color: rgba(114,192,255,0.25);
+    transform: scale(1.1);
+}
+
+.music-modal-content h2 {
+    color: #72C0FF;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.music-modal-content p {
+    color: #e6f3ff;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.music-modal-buttons {
+    display: block;
+    gap: 12px;
+}
+
+.music-none-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background-color: #72C0FF;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+}
+
+.music-none-btn:hover {
+    background-color: #81bcff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(114, 192, 255, 0.4);
+}
+
+.music-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.music-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.03);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.music-title {
+    color: #e6f3ff;
+    font-weight: 600;
+    min-width: 70px;
+}
+
+.music-list audio {
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+.music-select-btn {
+    padding: 8px 12px;
+    border: none;
+    background: #57a6ff;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.music-select-btn:hover {
+    background: #6bb3ff;
+}
+
+.card .task-list::-webkit-scrollbar { width: 8px; }
+.card .task-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+
+
+@media (max-width: 1200px) {
+    .card { width: 80%; height: 95vh; position: fixed; left: 50%; top: 2%; transform: translateX(-50%); }
+    .timer-display { font-size: 56px; min-width: auto; }
+    .time .start-btn { font-size: 22px; width: 130px; height: 48px; }
+    .time .pause-btn, .time .reset-btn { width: 50px; height: 48px; }
+    .Set-Music button, .task button { width: 65px; height: 66px; }
+}
+/* Tablet Responsive (max-width: 768px) */
+@media (max-width: 768px) {
+    .time .start-btn { font-size: 18px; width: 110px; height: 44px; }
+    .time .pause-btn, .time .reset-btn { width: 44px; height: 44px; padding: 12px; }
+    .Set-Music button, .task button { width: 55px; height: 56px; }
+    .timer-display { font-size: 48px; }
+    
+    .music-modal-content {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .music-modal-content h2 {
+        font-size: 24px;
+    }
+
+    .music-modal-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .music-item {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .music-title {
+        min-width: auto;
+    }
+
+    .music-list audio {
+        width: 100%;
+    }
+
+    .music-select-btn {
+        width: 100%;
+    }
+}
+
+/* Phone Responsive (max-width: 480px) */
+@media (max-width: 480px) {
+    .time .start-btn { font-size: 16px; width: 90px; height: 40px; }
+    .time .pause-btn, .time .reset-btn { width: 40px; height: 40px; padding: 10px; }
+    .Set-Music button, .task button { width: 50px; height: 50px; padding: 8%; }
+    .timer-display { font-size: 36px; }
+    
+    .music-modal-content {
+        padding: 25px 15px;
+        max-width: 95%;
+        border-radius: 12px;
+    }
+
+    .music-modal-content .modal-back-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .music-modal-content h2 {
+        font-size: 20px;
+        margin: 0 0 8px 0;
+    }
+
+    .music-modal-content p {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .music-item {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .music-title {
+        font-size: 14px;
+        min-width: auto;
+    }
+
+    .music-list {
+        margin: 12px 0 0 0;
+        gap: 10px;
+    }
+
+    .music-list audio {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .music-select-btn {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}

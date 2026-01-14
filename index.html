@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Study Timer</title>
+    <link rel="stylesheet" href="Style.css"> 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+</head>
+<body>
+
+    <div class="container">
+        <div class="Set-Music">
+            <button class="musicset" id="Music-Set">
+                <img src="musical-note.png" alt="music">
+            </button>
+            <button class="setbtn" id="Set-Btn">
+                <img src="settings.png" alt="settings"> 
+            </button>
+            
+        </div>
+    <div class="time">
+        
+    <h1 class="timer-display" id="TimerDisplay">25:00</h1>
+    <div id="timerLabel" class="timer-label">Work Session</div>
+        <div>
+            <button class="start-btn" id="StartBtn">Start</button>
+            <button class="pause-btn" id="PauseBtn">
+                <img src="pause.png" alt="pause">
+            </button>
+            <button class="reset-btn" id="ResetBtn">
+                <img src="reset.png" alt="reset">
+            </button>
+        </div>
+      </div>
+
+        <div class="task">
+            <button class="taskclick" id="Task-Click">
+                <img src="task.png" alt="task">
+            </button>
+        </div>
+
+        <div class="card">
+            <button class="card-back-btn" onclick="closeTaskCard()">←</button>
+            <h2>TO DO LIST</h2>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Add a new task...">
+                <button class="btn-primary" id="addTaskBtn">Add</button>
+            </div>
+            <div class="task-list" id="taskList">
+                <div class="pending-section">
+                    <h3 class="section-title">Pending</h3>
+                    <div id="pendingTasks"></div>
+                </div>
+                <div class="completed-section">
+                    <h3 class="section-title">Completed</h3>
+                    <div id="completedTasks"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings" role="dialog" aria-labelledby="settingsTitle">
+            <div class="settings-content">
+                <button class="modal-back-btn" onclick="closeSettings()">←</button>
+                <h2 id="settingsTitle">Settings</h2>
+                <div class="SetDuration form-grid">
+                    <div class="form-row">
+                        <label for="workDuration">Work (minutes)</label>
+                        <input type="number" id="workDuration" value="25" min="1" max="240">
+                    </div>
+                    <div class="form-row">
+                        <label for="breakDuration">Break (minutes)</label>
+                        <input type="number" id="breakDuration" value="5" min="1" max="120">
+                    </div>
+                    <div class="form-note">Changes are applied immediately.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reset-modal" id="resetModal">
+            <div class="reset-modal-content">
+                <button class="modal-back-btn" onclick="hideResetModal()">←</button>
+                <h2>Reset Timer</h2>
+                <p>Choose what to do next:</p>
+                <div class="reset-modal-buttons">
+                    <button class="reset-option-btn work-btn" onclick="resetToWork()">
+                        Work Session
+                    </button>
+                    <button class="reset-option-btn break-btn" onclick="resetToBreak()">
+                        Break
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="music-modal" id="musicModal">
+            <div class="music-modal-content">
+                <button class="modal-back-btn" onclick="closeMusicModal()">←</button>
+                <h2>Ambient Sounds</h2>
+                <p>Choose your background music:</p>
+                <div class="music-modal-buttons">
+                    <ul class="music-list">
+                        <li class="music-list-item">
+                            <div class="music-item">
+                                <span class="music-title">Lofi</span> 
+                                <audio controls preload="none">
+                                    <source src="LOFI2.MP3" type="audio/mpeg">
+                                </audio> 
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bell notification audio -->
+    <audio id="bellSound" preload="auto">
+        <source src="Bell.wav" type="audio/wav">
+    </audio>
+
+    <script src="function.js"></script>
+</body>
+</html>
